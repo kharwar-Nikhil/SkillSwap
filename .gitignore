@@ -1,0 +1,19 @@
+# Composer dependencies
+/vendor/
+
+# Database configuration
+/config/database.php
+
+# Environment variables
+.env
+.env.*
+
+# Temporary files
+*.log
+*.tmp
+
+# Editor settings
+.vscode/
+
+# Database dump (until checked)
+/skillswap.sql

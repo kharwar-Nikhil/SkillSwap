@@ -52,7 +52,7 @@ user authentication, and AJAX-based messaging.
 ![Skill Matching](screenshots/matches.png)
 
 ### Chat Interface
-![Chat Interface](screenshots/chat.png)
+![Chat Interface](screenshots/Chat.png)
 
 ### Admin Dashboard
 ![Admin Dashboard](screenshots/admin.png)

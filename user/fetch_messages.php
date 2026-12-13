@@ -31,7 +31,40 @@ if (!isset($_GET['user_id'])) {
 }
 
 
-$receiver_id = $_GET['user_id'];
+$receiver_id = filter_var(
+    $_GET['user_id'],
+    FILTER_VALIDATE_INT
+);
+
+if (!$receiver_id || $receiver_id < 1) {
+    exit("Invalid user.");
+}
+
+$connection_sql = "SELECT id FROM connection_requests
+    WHERE (
+        (sender_id = ? AND receiver_id = ?)
+        OR
+        (sender_id = ? AND receiver_id = ?)
+    )
+    AND status = 'accepted'";
+
+$stmt = mysqli_prepare($conn, $connection_sql);
+
+mysqli_stmt_bind_param(
+    $stmt, "iiii",
+    $user_id, $receiver_id,
+    $receiver_id, $user_id
+);
+
+mysqli_stmt_execute($stmt);
+
+$connection_result = mysqli_stmt_get_result($stmt);
+
+if (mysqli_num_rows($connection_result) == 0) {
+    exit("You are not connected with this user.");
+}
+
+mysqli_stmt_close($stmt);
 
 
 // Get messages

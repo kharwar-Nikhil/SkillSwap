@@ -33,6 +33,10 @@ if (isset($_POST['login'])) {
 
         if (password_verify($password, $user['password'])) {
 
+
+        session_regenerate_id(true);
+        $_SESSION = [];
+
             if ($user['role'] == 'admin') {
 
                 $_SESSION['admin_id'] = $user['id'];

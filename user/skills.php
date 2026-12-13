@@ -21,9 +21,13 @@ $saved_skills = [];
 
 $sql = "SELECT skill_id, skill_type
         FROM user_skills
-        WHERE user_id = '$user_id'";
+        WHERE user_id = ?";
 
-$result_saved = mysqli_query($conn, $sql);
+$stmt = mysqli_prepare($conn, $sql);
+mysqli_stmt_bind_param($stmt, "i", $user_id);
+mysqli_stmt_execute($stmt);
+
+$result_saved = mysqli_stmt_get_result($stmt);
 
 while ($row = mysqli_fetch_assoc($result_saved)) {
     $saved_skills[$row['skill_type']][] = $row['skill_id'];
@@ -46,23 +50,38 @@ if (isset($_POST['save_skills'])) {
         $error_message = "You cannot select the same skill for both teaching and learning.";
     } else {
         // Delete old skills
-        $delete_sql = "DELETE FROM user_skills
-                       WHERE user_id = '$user_id'";
-        mysqli_query($conn, $delete_sql);
+        $delete_sql = "DELETE FROM user_skills WHERE user_id = ?";
+
+        $stmt = mysqli_prepare($conn, $delete_sql);
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+
+        // Prepare insert query
+        $sql = "INSERT INTO user_skills (user_id, skill_id, skill_type)
+                VALUES (?, ?, ?)";
+
+        $stmt = mysqli_prepare($conn, $sql);
 
         // Save teach skills
         foreach ($teach_skills as $skill_id) {
-            $sql = "INSERT INTO user_skills (user_id, skill_id, skill_type)
-                    VALUES ('$user_id', '$skill_id', 'teach')";
-            mysqli_query($conn, $sql);
+
+            $skill_type = "teach";
+
+            mysqli_stmt_bind_param($stmt, "iis", $user_id, $skill_id, $skill_type);
+            mysqli_stmt_execute($stmt);
         }
 
         // Save learn skills
         foreach ($learn_skills as $skill_id) {
-            $sql = "INSERT INTO user_skills (user_id, skill_id, skill_type)
-                    VALUES ('$user_id', '$skill_id', 'learn')";
-            mysqli_query($conn, $sql);
+
+            $skill_type = "learn";
+
+            mysqli_stmt_bind_param($stmt, "iis", $user_id, $skill_id, $skill_type);
+            mysqli_stmt_execute($stmt);
         }
+
+        mysqli_stmt_close($stmt);
 
         // Redirect after saving
         header("Location: skills.php");

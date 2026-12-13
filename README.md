@@ -32,6 +32,33 @@ user authentication, and AJAX-based messaging.
 - Skill management
 - User deletion
 
+
+
+## Project Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### User Dashboard
+![User Dashboard](screenshots/dashboard.png)
+
+### Skills Management
+![Skills Management](screenshots/skills.png)
+
+### Skill Matching
+![Skill Matching](screenshots/matches.png)
+
+### Chat Interface
+![Chat Interface](screenshots/chat.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin.png)
+
+
+
 ## Technologies Used
 
 | Technology | Purpose |
